@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yannick Westermann</title>
+  <meta name="description" content="Yannick Westermann — software engineer, founder, and builder of software products.">
+  <link rel="canonical" href="https://yannickweste.com/">
+  <link rel="icon" type="image/png" href="icons/profile.png">
+  <meta property="og:title" content="Yannick Westermann">
+  <meta property="og:description" content="Software engineer and entrepreneur.">
+  <meta property="og:url" content="https://yannickweste.com/">
+  <meta property="og:type" content="website">
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; --background: #ffffff; --foreground: #252525; --muted-foreground: #666666; --border: #e2e2e2; }
+    :root[data-theme="dark"] { color-scheme: dark; --background: #121212; --foreground: #ededed; --muted-foreground: #aaaaaa; --border: #383838; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--foreground, light-dark(#252525, #ededed));
+      font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    main { width: min(100%, 666px); margin: 0 auto; padding: 54px 18px 38px; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 9px 20px; padding-bottom: 26px; border-bottom: 1px solid var(--border, light-dark(#e2e2e2, #383838)); }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .portrait { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: block; flex-shrink: 0; }
+    h1 { font-size: 20px; font-weight: 650; letter-spacing: -.045em; line-height: 1.35; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 13px; }
+    a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--muted-foreground, light-dark(#888, #aaa)); }
+    a:hover { text-decoration-color: currentColor; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+    nav a { text-decoration: none; color: var(--muted-foreground, light-dark(#666, #aaa)); }
+    nav a:hover { color: inherit; text-decoration: underline; }
+    .theme-toggle { width: 23px; height: 23px; padding: 0; border: 0; background: transparent; color: var(--muted-foreground, light-dark(#666, #aaa)); cursor: pointer; }
+    .theme-toggle:not([hidden]) { display: inline-grid; place-items: center; }
+    .theme-toggle svg { display: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-toggle[data-target="light"] .icon-sun, .theme-toggle[data-target="dark"] .icon-moon { display: block; }
+    .theme-toggle:hover { color: inherit; }
+    .theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .intro { margin-top: 35px; }
+    .org-link { white-space: nowrap; }
+    .org-link.long-name { white-space: normal; }
+    .org-icon { display: inline-block; vertical-align: -0.21em; width: 1.12em; height: 1.12em; object-fit: contain; margin-left: 0.14em; margin-right: 0.10em; border-radius: 2px; }
+    .org-icon--tum { width: 1.45em; height: 1.45em; vertical-align: -0.375em; }
+    p { margin: 0 0 15px; }
+    .lead { font-size: 20px; font-weight: 500; line-height: 1.6; letter-spacing: -.025em; }
+    h2 { margin: 36px 0 15px; font-size: 18px; font-weight: 650; letter-spacing: -.03em; }
+    dl { margin: 0; }
+    .project { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 21px; margin: 0 0 18px; }
+    dt { font-weight: 550; }
+    dd { margin: 0; color: var(--muted-foreground, light-dark(#5d5d5d, #b4b4b4)); font-size: 15px; line-height: 1.65; }
+    .role { display: block; margin-top: 1px; font-size: 12px; font-weight: 400; color: var(--muted-foreground, light-dark(#777, #aaa)); }
+    .projects a { text-decoration-color: var(--border, light-dark(#d1d1d1, #595959)); }
+    .projects a:hover { text-decoration-color: currentColor; }
+    footer { padding-top: 20px; border-top: 1px solid var(--border, light-dark(#e2e2e2, #383838)); margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted-foreground, light-dark(#777, #aaa)); }
+    @media (max-width: 520px) {
+      main { padding: 34px 14px 26px; }
+      header { flex-direction: column; align-items: flex-start; padding-bottom: 20px; }
+      .portrait { width: 56px; height: 56px; }
+      .intro { margin-top: 26px; }
+      .lead { font-size: 19px; }
+      .project { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-bottom: 20px; }
+      dt .role { display: inline; margin-left: 8px; }
+    }
+  </style>
+  <script>
+    try {
+      const preference = localStorage.getItem('yannick-theme');
+      if (preference === 'light' || preference === 'dark') {
+        document.documentElement.dataset.theme = preference;
+      }
+    } catch {}
+  </script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <img class="portrait" src="yannick.png" alt="Yannick Westermann" width="64" height="64">
+        <h1>Yannick Westermann</h1>
+      </div>
+      <nav aria-label="Social links and appearance">
+        <a href="https://x.com/yannickweste" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://github.com/ynnickw" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/yannickwestermann/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch appearance" hidden>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 12.5A9 9 0 1 1 11.5 3a7 7 0 0 0 9.4 9.5Z"/></svg>
+        </button>
+      </nav>
+    </header>
+    <section class="intro" aria-label="About me">
+      <p class="lead">I’m a software engineer and entrepreneur. I’m a founding engineer at <a class="org-link" href="https://www.orin.law/"><img class="org-icon" src="icons/orin.png" alt="" width="18" height="18">Orin</a> and build <a class="org-link" href="https://www.applaunchflow.com/"><img class="org-icon" src="icons/applaunchflow.png" alt="" width="18" height="18">AppLaunchFlow</a> and <a class="org-link" href="https://www.adport.dev/"><img class="org-icon" src="icons/adport.svg" alt="" width="18" height="18">Adport</a>.</p>
+      <p>I study computer science at the <a class="org-link long-name" href="https://www.tum.de/en/"><img class="org-icon org-icon--tum" src="icons/tum.png" alt="" width="16" height="16">Technical University of Munich</a> and am currently spending an exchange semester at <a class="org-link" href="https://www.rmit.edu.vn/"><img class="org-icon" src="icons/rmit.png" alt="" width="16" height="16">RMIT University</a> in Ho Chi Minh City, Vietnam. Previously, I worked as a full-stack developer at <a class="org-link" href="https://www.check24.de/"><img class="org-icon" src="icons/check24.png" alt="" width="16" height="16">CHECK24</a>.</p>
+      <p>I’m interested in AI, developer tools, and the intersection of software engineering and performance marketing, particularly paid acquisition. I enjoy the entire process of building a product, from the first lines of code to getting it into people’s hands.</p>
+    </section>
+    <section class="projects" aria-labelledby="work">
+      <h2 id="work">Selected work</h2>
+      <dl>
+        <div class="project">
+          <dt><a href="https://www.orin.law/">Orin</a><span class="role">Founding engineer</span></dt>
+          <dd>Formerly ReviewDoc. Building the technology behind Bettina, an AI-powered digital associate for law firms that works over email.</dd>
+        </div>
+        <div class="project">
+          <dt><a href="https://www.applaunchflow.com/">AppLaunchFlow</a><span class="role">Founder</span></dt>
+          <dd>AppLaunchFlow grew out of building <a href="https://closertoyou.app/">Closer</a>, an iPhone app for couples. Today it helps developers create launch assets, localize store listings, and grow their apps.</dd>
+        </div>
+        <div class="project">
+          <dt><a href="https://www.adport.dev/">Adport</a><span class="role">Founder</span></dt>
+          <dd>Adport started as a way to manage campaigns across providers at Wettberg. It’s now an open-source platform for AI agents to manage advertising, with explicit approval for changes.</dd>
+        </div>
+        <div class="project">
+          <dt><a href="https://www.wettberg.tech/">Wettberg</a><span class="role">Lead engineer</span></dt>
+          <dd>I lead engineering across our portfolio of online learning and certification platforms. For our own products, we manage over €20k in monthly ad spend across multiple providers.</dd>
+        </div>
+      </dl>
+    </section>
+    <section aria-labelledby="open-source">
+      <h2 id="open-source">Open source</h2>
+      <p>On GitHub, I share the full <a href="https://github.com/ynnickw/adport">Adport platform</a>, the <a href="https://github.com/ynnickw/applaunchflow-mcp">AppLaunchFlow MCP connector</a> and <a href="https://github.com/ynnickw/app-launch-skill">App Launch Skill</a>, as well as <a href="https://github.com/ynnickw/t3-yan">T3 YaN</a>, my fork of T3 Code.</p>
+    </section>
+    <footer>
+      <span>Yannick Westermann</span>
+      <a href="mailto:yannick@applaunchflow.com">Get in touch</a>
+    </footer>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    const currentTheme = () => root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+    function updateThemeToggle() {
+      const target = currentTheme() === 'dark' ? 'light' : 'dark';
+      themeToggle.dataset.target = target;
+      themeToggle.setAttribute('aria-label', 'Switch to ' + target + ' mode');
+      themeToggle.title = 'Switch to ' + target + ' mode';
+      themeToggle.hidden = false;
+    }
+    themeToggle.addEventListener('click', () => {
+      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('yannick-theme', root.dataset.theme); } catch {}
+      updateThemeToggle();
+    });
+    systemDark.addEventListener('change', updateThemeToggle);
+    updateThemeToggle();
+  </script>
+</body>
+</html>
