@@ -57,6 +57,7 @@
     .intro { margin-top: 35px; }
     .org-link { white-space: nowrap; }
     .org-link.long-name { white-space: normal; }
+    .org-start { white-space: nowrap; }
     .org-icon { display: inline-block; vertical-align: -0.21em; width: 1.12em; height: 1.12em; object-fit: contain; margin-left: 0.14em; margin-right: 0.10em; border-radius: 2px; }
     .org-icon--tum { width: 1.45em; height: 1.45em; vertical-align: -0.375em; }
     p { margin: 0 0 15px; }
@@ -70,14 +71,32 @@
     .projects a { text-decoration-color: var(--border, light-dark(#d1d1d1, #595959)); }
     .projects a:hover { text-decoration-color: currentColor; }
     footer { padding-top: 20px; border-top: 1px solid var(--border, light-dark(#e2e2e2, #383838)); margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted-foreground, light-dark(#777, #aaa)); }
-    @media (max-width: 520px) {
-      main { padding: 34px 14px 26px; }
-      header { flex-direction: column; align-items: flex-start; padding-bottom: 20px; }
-      .portrait { width: 56px; height: 56px; }
-      .intro { margin-top: 26px; }
-      .lead { font-size: 19px; }
-      .project { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-bottom: 20px; }
-      dt .role { display: inline; margin-left: 8px; }
+    @media (max-width: 600px) {
+      body { line-height: 1.65; -webkit-text-size-adjust: 100%; }
+      main { padding: 28px clamp(16px, 4vw, 24px) 22px; }
+      header { flex-direction: column; align-items: stretch; gap: 7px; padding-bottom: 9px; }
+      .brand { gap: 12px; min-width: 0; }
+      .portrait { width: 54px; height: 54px; }
+      h1 { font-size: 21px; }
+      nav { width: 100%; gap: 11px; font-size: 14px; }
+      nav a { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; touch-action: manipulation; }
+      .theme-toggle { margin-left: auto; width: 44px; height: 44px; touch-action: manipulation; }
+      .theme-toggle svg { width: 19px; height: 19px; }
+      .intro { margin-top: 24px; }
+      p { margin-bottom: 14px; }
+      .lead { font-size: 19px; line-height: 1.55; }
+      h2 { margin: 30px 0 13px; }
+      .project { grid-template-columns: minmax(0, 1fr); gap: 5px; padding-bottom: 15px; margin-bottom: 15px; border-bottom: 1px solid var(--border); }
+      .project:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+      dt { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+      dt .role { margin: 0; white-space: nowrap; }
+      dd { font-size: 15.5px; line-height: 1.6; }
+      footer { margin-top: 28px; padding-top: 9px; align-items: center; }
+      footer a { display: inline-flex; align-items: center; min-height: 44px; }
+    }
+    @media (max-width: 350px) {
+      h1 { font-size: 20px; }
+      nav { gap: 7px; }
     }
   </style>
   <script>
@@ -93,7 +112,7 @@
   <main>
     <header>
       <div class="brand">
-        <img class="portrait" src="yannick.png" alt="Yannick Westermann" width="64" height="64">
+        <img class="portrait" src="portrait.webp" alt="Yannick Westermann" width="64" height="64">
         <h1>Yannick Westermann</h1>
       </div>
       <nav aria-label="Social links and appearance">
@@ -108,7 +127,7 @@
     </header>
     <section class="intro" aria-label="About me">
       <p class="lead">I’m a software engineer and entrepreneur. I’m a founding engineer at <a class="org-link" href="https://www.orin.law/"><img class="org-icon" src="icons/orin.png" alt="" width="18" height="18">Orin</a> and build <a class="org-link" href="https://www.applaunchflow.com/"><img class="org-icon" src="icons/applaunchflow.png" alt="" width="18" height="18">AppLaunchFlow</a> and <a class="org-link" href="https://www.adport.dev/"><img class="org-icon" src="icons/adport.svg" alt="" width="18" height="18">Adport</a>.</p>
-      <p>I study computer science at the <a class="org-link long-name" href="https://www.tum.de/en/"><img class="org-icon org-icon--tum" src="icons/tum.png" alt="" width="16" height="16">Technical University of Munich</a> and am currently spending an exchange semester at <a class="org-link" href="https://www.rmit.edu.vn/"><img class="org-icon" src="icons/rmit.png" alt="" width="16" height="16">RMIT University</a> in Ho Chi Minh City, Vietnam. Previously, I worked as a full-stack developer at <a class="org-link" href="https://www.check24.de/"><img class="org-icon" src="icons/check24.png" alt="" width="16" height="16">CHECK24</a>.</p>
+      <p>I study computer science at the <a class="org-link long-name" href="https://www.tum.de/en/"><span class="org-start"><img class="org-icon org-icon--tum" src="icons/tum.png" alt="" width="16" height="16">Technical</span> University of Munich</a> and am currently spending an exchange semester at <a class="org-link" href="https://www.rmit.edu.vn/"><img class="org-icon" src="icons/rmit.png" alt="" width="16" height="16">RMIT University</a> in Ho Chi Minh City, Vietnam. Previously, I worked as a full-stack developer at <a class="org-link" href="https://www.check24.de/"><img class="org-icon" src="icons/check24.png" alt="" width="16" height="16">CHECK24</a>.</p>
       <p>I’m interested in AI, developer tools, and the intersection of software engineering and performance marketing, particularly paid acquisition. I enjoy the entire process of building a product, from the first lines of code to getting it into people’s hands.</p>
     </section>
     <section class="projects" aria-labelledby="work">
